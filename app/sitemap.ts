@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/seoPages";
+import { enabledTools } from "@/lib/tools";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -21,6 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const toolRoutes = enabledTools.map((tool) => ({
+    url: `${appUrl}/${tool.route}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
   const staticEntries = staticRoutes.map(({ path, priority, changeFrequency }) => ({
     url: `${appUrl}${path}`,
     lastModified: new Date(),
@@ -28,5 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  return [...staticEntries, ...seoRoutes];
+  return [...staticEntries, ...toolRoutes, ...seoRoutes];
 }

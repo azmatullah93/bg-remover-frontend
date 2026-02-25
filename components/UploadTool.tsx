@@ -1,15 +1,25 @@
 "use client";
 
 import { useCallback } from "react";
+import type { ProcessingType } from "@/lib/tools";
+import { defaultProcessingType } from "@/lib/tools";
 import { UploadBox } from "@/components/UploadBox";
 import { UploadNotice } from "@/components/UploadNotice";
 import { ImagePreview } from "@/components/ImagePreview";
 import { ProcessingSkeleton } from "@/components/ProcessingSkeleton";
-import { useRemoveBackground } from "@/hooks/useRemoveBackground";
+import { useImageTool } from "@/hooks/useImageTool";
 
-export function UploadTool() {
+interface UploadToolProps {
+  readonly processingType?: ProcessingType;
+  readonly resetLabel?: string;
+}
+
+export function UploadTool({
+  processingType = defaultProcessingType,
+  resetLabel = "Remove another image",
+}: UploadToolProps = {}) {
   const { status, error, result, isProcessing, process, reset, clearError } =
-    useRemoveBackground();
+    useImageTool(processingType);
 
   const handleFileSelect = useCallback(
     (file: File) => {
@@ -44,7 +54,7 @@ export function UploadTool() {
             onClick={reset}
             className="text-sm text-neutral-500 hover:text-neutral-300"
           >
-            Remove another image
+            {resetLabel}
           </button>
         </>
       )}

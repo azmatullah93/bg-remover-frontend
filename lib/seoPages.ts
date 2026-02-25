@@ -1,3 +1,9 @@
+export type SEOtoolId =
+  | "remove-background"
+  | "change-background-color"
+  | "blur"
+  | "compress";
+
 export interface SEOPageConfig {
   slug: string;
   category: string;
@@ -7,6 +13,8 @@ export interface SEOPageConfig {
   intro: string;
   howItWorks: string[];
   faq: { question: string; answer: string }[];
+  /** Tool to render; defaults to "remove-background" */
+  toolId?: SEOtoolId;
 }
 
 export const seoPages: SEOPageConfig[] = [
@@ -38,6 +46,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "No. Images are processed in memory and deleted immediately. We never store your photos.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-logo",
@@ -67,6 +76,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup required.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-passport-photo",
@@ -96,6 +106,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-profile-picture",
@@ -125,6 +136,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "make-background-transparent-online",
@@ -154,6 +166,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Typically a few seconds, depending on image size.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-white-background-from-image",
@@ -183,6 +196,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "No. Images are processed in memory and deleted immediately.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-headshot",
@@ -212,6 +226,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup required.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-pet-photo",
@@ -241,6 +256,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "No. Images are processed in memory and deleted immediately.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-ecommerce",
@@ -270,6 +286,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup or subscription.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-amazon-listings",
@@ -299,6 +316,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-etsy",
@@ -328,6 +346,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "erase-background-from-image",
@@ -357,6 +376,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "cut-out-subject-from-photo",
@@ -386,6 +406,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-jewelry",
@@ -415,6 +436,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-food-photo",
@@ -444,6 +466,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-social-media",
@@ -473,6 +496,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-linkedin",
@@ -502,6 +526,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "create-transparent-background",
@@ -531,6 +556,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "extract-subject-from-image",
@@ -560,6 +586,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-jpg",
@@ -589,6 +616,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-png",
@@ -618,6 +646,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "convert-image-to-transparent-background",
@@ -647,6 +676,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-fashion-photo",
@@ -676,6 +706,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-real-estate-photo",
@@ -705,6 +736,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-print",
@@ -734,6 +766,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-web-design",
@@ -763,6 +796,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-resume",
@@ -792,6 +826,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "isolate-subject-from-background",
@@ -821,6 +856,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "strip-background-from-photo",
@@ -850,6 +886,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "clear-background-from-image",
@@ -879,6 +916,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-vehicle-photo",
@@ -908,6 +946,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-electronics",
@@ -937,6 +976,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "png-background-remover",
@@ -966,6 +1006,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "jpeg-background-remover",
@@ -995,6 +1036,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "separate-foreground-from-background",
@@ -1024,6 +1066,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-webp",
@@ -1053,6 +1096,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "transparent-png-maker",
@@ -1082,6 +1126,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "image-background-eraser",
@@ -1111,6 +1156,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-portrait",
@@ -1140,6 +1186,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-object",
@@ -1169,6 +1216,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-ebay",
@@ -1198,6 +1246,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-for-shopify",
@@ -1227,6 +1276,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "free-online-background-remover",
@@ -1256,6 +1306,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no hidden fees or subscriptions.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "ai-background-removal-online",
@@ -1285,6 +1336,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "remove-background-from-furniture-photo",
@@ -1314,6 +1366,7 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
   },
   {
     slug: "bulk-background-removal-tool",
@@ -1343,11 +1396,451 @@ export const seoPages: SEOPageConfig[] = [
         answer: "Yes. Free to use with no signup.",
       },
     ],
+    toolId: "remove-background",
+  },
+  {
+    slug: "add-white-background-to-photo",
+    category: "background-color",
+    title: "Add White Background to Photo | Free Online Tool",
+    description:
+      "Add white background to photos online. Remove existing background and apply pure white. Free AI tool for ID photos, product shots, and documents.",
+    heading: "Add White Background to Photo",
+    intro:
+      "Create photos with a clean white background. Upload your image, remove the background with AI, then apply solid white—ideal for ID photos, product listings, and professional documents.",
+    howItWorks: [
+      "Upload your photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the existing background",
+      "Select white from presets or pick any color",
+      "Download as PNG (transparent) or JPG (with white background)",
+    ],
+    faq: [
+      {
+        question: "Is the white background tool free?",
+        answer: "Yes. Free to use with no signup. Add white or any color background in seconds.",
+      },
+      {
+        question: "Can I use this for passport or ID photos?",
+        answer: "Yes. Many ID requirements specify a white background. This tool lets you add pure white quickly.",
+      },
+      {
+        question: "Will my images be stored?",
+        answer: "No. Images are processed in memory and deleted immediately.",
+      },
+    ],
+    toolId: "change-background-color",
+  },
+  {
+    slug: "change-background-to-black",
+    category: "background-color",
+    title: "Change Background to Black | Free Online Tool",
+    description:
+      "Change photo background to black online. Remove background and apply solid black. Free AI tool for portraits, products, and creative projects.",
+    heading: "Change Background to Black",
+    intro:
+      "Replace distracting backgrounds with solid black. Perfect for dramatic portraits, product photography, and creative compositions. Upload, remove background, and apply black.",
+    howItWorks: [
+      "Upload your photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background automatically",
+      "Choose black from presets or use the color picker",
+      "Download as transparent PNG or JPG with black background",
+    ],
+    faq: [
+      {
+        question: "Does this work for portraits?",
+        answer: "Yes. Black backgrounds work well for headshots, author photos, and professional portraits.",
+      },
+      {
+        question: "Can I pick a different color?",
+        answer: "Yes. Use the color picker or preset colors (white, blue, grey) for any solid background.",
+      },
+      {
+        question: "Is the black background tool free?",
+        answer: "Yes. Free with no signup or watermark.",
+      },
+    ],
+    toolId: "change-background-color",
+  },
+  {
+    slug: "change-photo-background-color-online",
+    category: "background-color",
+    title: "Change Photo Background Color Online | Free AI Tool",
+    description:
+      "Change photo background color online. Remove background and add any solid color. Free AI tool. Download as PNG or JPG.",
+    heading: "Change Photo Background Color Online",
+    intro:
+      "Swap your photo background for any solid color. Upload an image, remove the background with AI, then pick white, black, blue, grey, or any custom color. Download as PNG (transparent) or JPG.",
+    howItWorks: [
+      "Upload your image (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background",
+      "Select a preset color or use the color picker",
+      "Download PNG (keeps transparency) or JPG (with selected color)",
+    ],
+    faq: [
+      {
+        question: "What colors can I use?",
+        answer: "Choose from presets (white, black, blue, grey) or pick any color with the color picker.",
+      },
+      {
+        question: "What's the difference between PNG and JPG download?",
+        answer: "PNG preserves transparency for use in design tools. JPG applies the selected background color and is ideal for printing or sharing.",
+      },
+      {
+        question: "Is this tool free?",
+        answer: "Yes. Free to use with no signup.",
+      },
+    ],
+    toolId: "change-background-color",
+  },
+  {
+    slug: "make-background-blue",
+    category: "background-color",
+    title: "Make Background Blue | Free Online Tool",
+    description:
+      "Make photo background blue online. Remove background and apply solid blue. Free AI tool for professional photos and creative projects.",
+    heading: "Make Background Blue",
+    intro:
+      "Add a blue background to any photo. Remove the existing background with AI, then apply blue—great for professional headshots, social media, and branding.",
+    howItWorks: [
+      "Upload your photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background",
+      "Select blue from presets or choose another color",
+      "Download as PNG or JPG",
+    ],
+    faq: [
+      {
+        question: "Why use a blue background?",
+        answer: "Blue backgrounds are popular for LinkedIn, corporate headshots, and professional branding. They convey trust and competence.",
+      },
+      {
+        question: "Can I use a different shade of blue?",
+        answer: "Yes. Use the color picker to select any shade. The preset blue is a common professional choice.",
+      },
+      {
+        question: "Is the blue background tool free?",
+        answer: "Yes. Free with no signup.",
+      },
+    ],
+    toolId: "change-background-color",
+  },
+  {
+    slug: "white-background-product-photo",
+    category: "background-color",
+    title: "White Background Product Photo | Free Online Tool",
+    description:
+      "Create white background product photos online. Remove background and add pure white. Free AI tool for e-commerce, Amazon, and marketplace listings.",
+    heading: "White Background Product Photo",
+    intro:
+      "E-commerce and marketplaces often require white background product photos. Remove the existing background with AI and apply pure white for compliant, professional listings.",
+    howItWorks: [
+      "Upload your product photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background",
+      "Apply white from presets",
+      "Download as JPG for listings or PNG for design",
+    ],
+    faq: [
+      {
+        question: "Does Amazon require white backgrounds?",
+        answer: "Amazon recommends pure white (RGB 255,255,255) for main product images. This tool lets you add it quickly.",
+      },
+      {
+        question: "Will this work for my product photos?",
+        answer: "Yes. The AI handles products, jewelry, food, electronics, and more. Results work for any marketplace.",
+      },
+      {
+        question: "Is the white background product photo tool free?",
+        answer: "Yes. Free to use with no signup.",
+      },
+    ],
+    toolId: "change-background-color",
+  },
+  {
+    slug: "blur-background-online",
+    category: "background-blur",
+    title: "Blur Background Online | Free AI Tool",
+    description:
+      "Blur background online while keeping the subject sharp. Free AI tool. Adjust blur strength with real-time preview. No signup.",
+    heading: "Blur Background Online",
+    intro:
+      "Blur image backgrounds while keeping your subject in focus. Upload a photo, remove the background with AI, then apply adjustable blur for a professional shallow-depth look.",
+    howItWorks: [
+      "Upload your photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background and isolates the subject",
+      "Use the slider to adjust blur strength in real time",
+      "Download your image with a blurred background",
+    ],
+    faq: [
+      {
+        question: "Is the blur background tool free?",
+        answer: "Yes. Free to use with no signup. Blur strength is fully adjustable.",
+      },
+      {
+        question: "Can I control how much blur is applied?",
+        answer: "Yes. A slider lets you adjust blur strength from 0 to 50px in real time.",
+      },
+      {
+        question: "Will my images be stored?",
+        answer: "No. Images are processed in memory and deleted immediately.",
+      },
+    ],
+    toolId: "blur",
+  },
+  {
+    slug: "portrait-background-blur-tool",
+    category: "background-blur",
+    title: "Portrait Background Blur Tool | Free Online",
+    description:
+      "Blur portrait backgrounds while keeping the subject sharp. Free AI tool for headshots and profile photos. Adjustable blur, real-time preview.",
+    heading: "Portrait Background Blur Tool",
+    intro:
+      "Create professional portrait-style images with a blurred background. Ideal for headshots, profile photos, and social media. Upload, remove background, and add adjustable blur.",
+    howItWorks: [
+      "Upload your portrait photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background and keeps the subject sharp",
+      "Adjust blur strength with the slider",
+      "Download the result with a soft, blurred background",
+    ],
+    faq: [
+      {
+        question: "Does this work for headshots?",
+        answer: "Yes. The tool works well for headshots, profile photos, and portrait-style images.",
+      },
+      {
+        question: "Is the portrait blur tool free?",
+        answer: "Yes. Free to use with no signup or watermark.",
+      },
+      {
+        question: "Can I use this for LinkedIn or resume photos?",
+        answer: "Yes. Blurred backgrounds work well for professional profiles.",
+      },
+    ],
+    toolId: "blur",
+  },
+  {
+    slug: "blur-photo-background-free",
+    category: "background-blur",
+    title: "Blur Photo Background Free | Online Tool",
+    description:
+      "Blur photo background free online. AI removes background and applies adjustable blur. Keep subject sharp. No signup.",
+    heading: "Blur Photo Background Free",
+    intro:
+      "Blur photo backgrounds for free with no signup. Upload an image, let AI remove the background, then apply blur with a real-time slider. Download when you're satisfied.",
+    howItWorks: [
+      "Upload your photo (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background automatically",
+      "Slide to adjust blur strength and preview instantly",
+      "Download your image with a blurred background",
+    ],
+    faq: [
+      {
+        question: "Is it really free?",
+        answer: "Yes. No signup, no watermark, no subscription.",
+      },
+      {
+        question: "What image formats are supported?",
+        answer: "JPEG, PNG, and WebP. Maximum file size is 8 MB.",
+      },
+      {
+        question: "Can I blur existing photos?",
+        answer: "Yes. Upload any photo and the AI will isolate the subject and blur the rest.",
+      },
+    ],
+    toolId: "blur",
+  },
+  {
+    slug: "make-background-blurry",
+    category: "background-blur",
+    title: "Make Background Blurry | Free Online Tool",
+    description:
+      "Make background blurry while keeping the subject sharp. Free AI tool with adjustable blur. Real-time preview. No signup.",
+    heading: "Make Background Blurry",
+    intro:
+      "Make image backgrounds blurry with one click. Upload a photo, remove the background with AI, then use the slider to set your preferred blur level. Perfect for product photos and portraits.",
+    howItWorks: [
+      "Upload your image (JPEG, PNG, or WebP, max 8 MB)",
+      "AI removes the background and identifies the subject",
+      "Use the slider to make the background more or less blurry",
+      "Download when the result looks right",
+    ],
+    faq: [
+      {
+        question: "How much can I blur the background?",
+        answer: "Blur strength ranges from 0 to 50px. You can preview changes in real time.",
+      },
+      {
+        question: "Does it work for product photos?",
+        answer: "Yes. Blurred backgrounds work well for products, portraits, and general photography.",
+      },
+      {
+        question: "Is the blur tool free?",
+        answer: "Yes. Free with no signup required.",
+      },
+    ],
+    toolId: "blur",
+  },
+  {
+    slug: "compress-image-online",
+    category: "image-compression",
+    title: "Compress Image Online | Free Tool",
+    description:
+      "Compress images online for free. Reduce file size with quality slider. Works with JPEG, PNG, WebP. No signup, client-side processing.",
+    heading: "Compress Image Online",
+    intro:
+      "Reduce image file size without leaving your browser. Upload an image, adjust the quality slider, and see the file size reduction in real time. Works with JPEG, PNG, and WebP.",
+    howItWorks: [
+      "Upload your image (JPEG, PNG, or WebP, max 8 MB)",
+      "Adjust the quality slider to balance size and clarity",
+      "See before/after file size and reduction percentage",
+      "Download the compressed image",
+    ],
+    faq: [
+      {
+        question: "Is the image compressor free?",
+        answer: "Yes. Free to use with no signup. All processing happens in your browser.",
+      },
+      {
+        question: "Are my images uploaded to a server?",
+        answer: "No. Compression runs entirely in your browser. Your images never leave your device.",
+      },
+      {
+        question: "What formats are supported?",
+        answer: "Upload JPEG, PNG, or WebP. The compressed output is JPEG for best size reduction.",
+      },
+    ],
+    toolId: "compress",
+  },
+  {
+    slug: "reduce-image-size",
+    category: "image-compression",
+    title: "Reduce Image Size | Free Online Tool",
+    description:
+      "Reduce image size online. Compress JPEG, PNG, WebP. Adjust quality, see file size reduction. Free, client-side, no signup.",
+    heading: "Reduce Image Size",
+    intro:
+      "Reduce image file size for faster loading and smaller storage. Upload any image, adjust compression, and download the optimized version. No server upload—everything runs in your browser.",
+    howItWorks: [
+      "Upload your image (JPEG, PNG, or WebP, max 8 MB)",
+      "Use the quality slider to control compression",
+      "Compare original and compressed file sizes",
+      "Download the reduced image",
+    ],
+    faq: [
+      {
+        question: "How much can I reduce image size?",
+        answer: "It depends on the original. Use the quality slider to find the right balance between size and quality.",
+      },
+      {
+        question: "Is reducing image size free?",
+        answer: "Yes. Free with no signup. Processing is 100% client-side.",
+      },
+      {
+        question: "Will this reduce image dimensions?",
+        answer: "No. Dimensions stay the same. We compress the file by reducing quality, not resolution.",
+      },
+    ],
+    toolId: "compress",
+  },
+  {
+    slug: "optimize-image-for-web",
+    category: "image-compression",
+    title: "Optimize Image for Web | Free Online Tool",
+    description:
+      "Optimize images for web. Compress for faster page load. Adjust quality, see size reduction. Free, no signup.",
+    heading: "Optimize Image for Web",
+    intro:
+      "Optimize images for websites and blogs. Reduce file size for faster loading without losing too much quality. Upload, adjust compression, and download web-ready images.",
+    howItWorks: [
+      "Upload your image (JPEG, PNG, or WebP, max 8 MB)",
+      "Set quality level—lower for smaller files, higher for better clarity",
+      "View file size reduction before downloading",
+      "Download the web-optimized image",
+    ],
+    faq: [
+      {
+        question: "What quality should I use for web?",
+        answer: "70–85% is usually a good balance. Preview the result and adjust to taste.",
+      },
+      {
+        question: "Does this work for blog and website images?",
+        answer: "Yes. Compressed images load faster and improve page performance.",
+      },
+      {
+        question: "Is the optimizer free?",
+        answer: "Yes. Free with no signup. Client-side only.",
+      },
+    ],
+    toolId: "compress",
+  },
+  {
+    slug: "compress-jpg-online",
+    category: "image-compression",
+    title: "Compress JPG Online | Free Tool",
+    description:
+      "Compress JPG images online. Reduce JPEG file size with quality slider. Free, client-side. No signup.",
+    heading: "Compress JPG Online",
+    intro:
+      "Compress JPG and JPEG images for smaller file sizes. Upload a photo, adjust the quality slider, and see the compression result. Ideal for photos, graphics, and documents.",
+    howItWorks: [
+      "Upload your JPG or JPEG image (max 8 MB)",
+      "Adjust the quality slider for your desired compression",
+      "See before/after file size and reduction percentage",
+      "Download the compressed JPG",
+    ],
+    faq: [
+      {
+        question: "Is JPG compression lossy?",
+        answer: "Yes. Lower quality reduces file size but can soften details. Adjust the slider to find the right balance.",
+      },
+      {
+        question: "Can I compress multiple JPGs?",
+        answer: "Process one at a time. Each compression takes only a few seconds.",
+      },
+      {
+        question: "Is the JPG compressor free?",
+        answer: "Yes. Free with no signup.",
+      },
+    ],
+    toolId: "compress",
+  },
+  {
+    slug: "compress-png-online",
+    category: "image-compression",
+    title: "Compress PNG Online | Free Tool",
+    description:
+      "Compress PNG images online. Reduce PNG file size. Free, client-side. Output as optimized JPEG for best compression.",
+    heading: "Compress PNG Online",
+    intro:
+      "Reduce PNG file size by compressing to optimized JPEG. Upload a PNG, adjust quality, and download a smaller file. Useful when you don't need transparency.",
+    howItWorks: [
+      "Upload your PNG image (max 8 MB)",
+      "Adjust the quality slider",
+      "Preview the compressed result and file size",
+      "Download the compressed image (output as JPEG)",
+    ],
+    faq: [
+      {
+        question: "Will PNG transparency be preserved?",
+        answer: "Output is JPEG, which doesn't support transparency. For transparent PNGs, use our background remover first, then compress if needed.",
+      },
+      {
+        question: "Why does output come out as JPEG?",
+        answer: "JPEG compression gives the best file size reduction. For transparent images, keep the PNG and use other tools.",
+      },
+      {
+        question: "Is the PNG compressor free?",
+        answer: "Yes. Free with no signup.",
+      },
+    ],
+    toolId: "compress",
   },
 ];
 
 export function getPageBySlug(slug: string): SEOPageConfig | undefined {
   return seoPages.find((p) => p.slug === slug);
+}
+
+/** Resolves toolId with backward-compatible default. */
+export function getEffectiveToolId(page: SEOPageConfig): SEOtoolId {
+  return page.toolId ?? "remove-background";
 }
 
 export function getAllSlugs(): string[] {

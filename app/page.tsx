@@ -1,6 +1,7 @@
 import { UploadTool } from "@/components/UploadTool";
 import { FAQ } from "@/components/FAQ";
 import { PopularTools } from "@/components/PopularTools";
+import { ToolsDirectory } from "@/components/ToolsDirectory";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 function HomePageContent({
@@ -20,6 +21,8 @@ function HomePageContent({
       <UploadTool />
 
       <FAQ />
+
+      <ToolsDirectory />
 
       {children}
     </article>

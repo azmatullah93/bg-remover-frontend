@@ -1,13 +1,28 @@
 import Link from "next/link";
-import { seoPages, getPageBySlug } from "@/lib/seoPages";
+import {
+  seoPages,
+  getPageBySlug,
+  getEffectiveToolId,
+  type SEOPageConfig,
+} from "@/lib/seoPages";
 
 const RELATED_COUNT = 6;
 
+const MAIN_TOOL_LINKS: { href: string; label: string }[] = [
+  { href: "/remove-background", label: "Remove Background" },
+  { href: "/change-background-color", label: "Change Background Color" },
+];
+
 interface SEOPageLinksProps {
   readonly currentSlug?: string;
+  /** Show links to main tool routes (e.g. Remove Background, Change Background Color) */
+  readonly includeMainTools?: boolean;
 }
 
-export function SEOPageLinks({ currentSlug }: SEOPageLinksProps) {
+export function SEOPageLinks({
+  currentSlug,
+  includeMainTools = false,
+}: SEOPageLinksProps) {
   const others = seoPages.filter((p) => p.slug !== currentSlug);
 
   const pages = (() => {
@@ -15,13 +30,30 @@ export function SEOPageLinks({ currentSlug }: SEOPageLinksProps) {
     const current = getPageBySlug(currentSlug);
     if (!current) return others;
 
-    const sameCategory = others.filter((p) => p.category === current.category);
-    if (sameCategory.length >= RELATED_COUNT) {
-      return sameCategory.slice(0, RELATED_COUNT);
+    const currentToolId = getEffectiveToolId(current);
+    const sameTool = others.filter(
+      (p) => getEffectiveToolId(p) === currentToolId
+    );
+    const sameCategoryDiffTool = others.filter(
+      (p) =>
+        p.category === current.category &&
+        getEffectiveToolId(p) !== currentToolId
+    );
+    const differentCategory = others.filter(
+      (p) => p.category !== current.category
+    );
+
+    const result: SEOPageConfig[] = [];
+    result.push(...sameTool.slice(0, RELATED_COUNT));
+    let needed = RELATED_COUNT - result.length;
+    if (needed > 0) {
+      result.push(...sameCategoryDiffTool.slice(0, needed));
+      needed = RELATED_COUNT - result.length;
     }
-    const needed = RELATED_COUNT - sameCategory.length;
-    const rest = others.filter((p) => p.category !== current.category);
-    return [...sameCategory, ...rest.slice(0, needed)];
+    if (needed > 0) {
+      result.push(...differentCategory.slice(0, needed));
+    }
+    return result;
   })();
 
   return (
@@ -34,6 +66,17 @@ export function SEOPageLinks({ currentSlug }: SEOPageLinksProps) {
       </h2>
       <nav className="mt-6">
         <ul className="flex flex-wrap gap-4 text-sm">
+          {includeMainTools &&
+            MAIN_TOOL_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="text-neutral-500 underline hover:text-neutral-300"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
           {pages.map(({ slug, heading }) => (
             <li key={slug}>
               <Link
