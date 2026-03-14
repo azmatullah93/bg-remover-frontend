@@ -53,7 +53,7 @@ export const tools: ToolConfig[] = [
     route: "compress-image",
     seoCategory: "optimization",
     processingType: "compress",
-    enabled: true,
+    enabled: false,
   },
   {
     id: "replace-background",
@@ -71,7 +71,7 @@ export const tools: ToolConfig[] = [
     route: "upscale-image",
     seoCategory: "optimization",
     processingType: "upscale",
-    enabled: true,
+    enabled: false,
   },
   {
     id: "add-shadow-to-image",

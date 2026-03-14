@@ -1,5 +1,6 @@
 import { getApiUrl } from "../api";
 import { handleApiError } from "./errorHandler";
+import { ApiError } from "@/lib/errors";
 
 export async function removeBackground(file: File): Promise<string> {
   const formData = new FormData();
@@ -14,6 +15,11 @@ export async function removeBackground(file: File): Promise<string> {
     await handleApiError(response);
   }
 
-  const blob = await response.blob();
+  let blob: Blob;
+  try {
+    blob = await response.blob();
+  } catch {
+    throw new ApiError("Failed to process response", response.status);
+  }
   return URL.createObjectURL(blob);
 }
